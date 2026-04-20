@@ -1,0 +1,61 @@
+
+FistMouse
+=========
+
+FistMouse lets you control your mouse pointer using your hand/fist from your webcam.
+It can use MediaPipe Hands (when available in your installed MediaPipe build),
+and otherwise falls back to OpenCV Haar cascade mode.
+
+## Features
+- Move the mouse pointer by moving your fist in front of the camera
+- Click by bringing your fist close to the camera
+
+## Setup
+1. Install dependencies:
+	- `pip install -r requirements.txt`
+2. (Optional fallback mode) Download or train a Haar cascade for fist detection (e.g., `fist.xml`)
+3. (Optional fallback mode) Set the correct path to your Haar cascade in the script
+4. Adjust camera/screen constants in the script for your setup
+5. Run the script: `python fistmouse.py`
+
+## Container Setup (Docker)
+
+This app needs access to:
+- webcam device (`/dev/video0`)
+- input device for mouse control (`/dev/uinput`)
+- X11 display socket for OpenCV preview window (`cv2.imshow`)
+
+Files included:
+- `Dockerfile`
+- `docker-compose.yml`
+- `.dockerignore`
+
+Build and run:
+
+1. Build image:
+	- `docker compose build`
+2. Allow local X11 access (Linux host):
+	- `xhost +local:docker`
+3. Start container:
+	- `docker compose up`
+
+Stop:
+- `docker compose down`
+
+Notes:
+- On native Linux hosts, this setup is the recommended path.
+- On Windows/WSL, webcam/input passthrough can be limited depending on Docker Desktop and USB/device forwarding support.
+- The script includes `FM_ALLOW_WSL=1` for container runtime so WSL-kernel Linux containers are not blocked by the WSL safety check.
+
+## Usage
+- Move your hand in front of the webcam to move the mouse pointer
+- Close fist gesture triggers click (MediaPipe mode)
+- Press ESC to exit
+
+## Improvements & Notes
+- The detection and control are basic and may need calibration for your environment
+- For best results, use in good lighting and with a clear background
+- Security: No sensitive data is stored, but always be careful with webcam access
+
+## Author's Note
+This is a fun computer vision experiment. The code is a bit clumsy and can be improved with better detection, smoothing, and calibration.

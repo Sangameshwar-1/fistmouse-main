@@ -1,0 +1,18 @@
+services:
+  fistmouse:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: fistmouse:latest
+    container_name: fistmouse
+    privileged: true
+    environment:
+      - DISPLAY=${DISPLAY}
+      - FM_ALLOW_WSL=1
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+    devices:
+      - /dev/video0:/dev/video0
+      - /dev/uinput:/dev/uinput
+    stdin_open: true
+    tty: true
