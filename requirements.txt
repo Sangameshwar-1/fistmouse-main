@@ -1,3 +1,4 @@
 opencv-python
 mouse
-mediapipe
+mediapipe==0.10.14
+keyboard

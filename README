@@ -9,6 +9,11 @@ and otherwise falls back to OpenCV Haar cascade mode.
 ## Features
 - Move the mouse pointer by moving your fist in front of the camera
 - Click by bringing your fist close to the camera
+- MediaPipe gesture mode:
+	- Tap (quick pinch): single click
+	- Double tap (two quick pinches): double click
+	- Slide (pinch-and-hold): click-and-drag
+	- Live index-finger depth estimate shown on-screen
 
 ## Setup
 1. Install dependencies:
@@ -50,6 +55,10 @@ Notes:
 ## Usage
 - Move your hand in front of the webcam to move the mouse pointer
 - Close fist gesture triggers click (MediaPipe mode)
+- In MediaPipe mode, use thumb+index pinch gestures:
+	- Quick pinch and release = tap/click
+	- Two quick pinches = double click
+	- Hold pinch, move hand = slide/drag
 - Press ESC to exit
 
 ## Improvements & Notes
